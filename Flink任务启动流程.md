@@ -2,7 +2,7 @@
 
 flink 集群端的入口为 ClusterEntrypoint
 
-[uml图](images/ClusterEntrypoint.png)
+![uml图](images/ClusterEntrypoint.png)
 
 
 根据上图命名可以看出，在standalone模式下，使用的是 StandaloneSessionClusterEntrypoint和StandaloneApplicationClusterEntryPoint
@@ -107,7 +107,7 @@ public final class YarnApplicationClusterEntryPoint extends ApplicationClusterEn
 
 其中 核心类是RpcEndpoint,关于其实现类的UML图如下
 
-[uml图](images/RpcEndpoint.png)
+![uml图](images/RpcEndpoint.png)
 
 
 ```JAVA
