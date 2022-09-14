@@ -1,5 +1,3 @@
-# Flink任务启动流程
-
 flink 集群端的入口为 ClusterEntrypoint
 
 ![uml图](images/ClusterEntrypoint.png)
