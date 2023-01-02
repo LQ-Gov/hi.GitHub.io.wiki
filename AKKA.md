@@ -14,7 +14,7 @@ akka 本质上就是对异步通信模型的一种封装, 屏蔽了端口监听�
 [并发之痛 Thread，Goroutine，Actor](https://jolestar.com/parallel-programming-model-thread-goroutine-actor/)
 
 
-## 演示demo（本地)
+## 本地调用
 
 模拟一次sender和receiver发送消息并响应的过程
 
