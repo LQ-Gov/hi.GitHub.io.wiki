@@ -14,7 +14,7 @@ akka 本质上就是对异步通信模型的一种封装, 屏蔽了端口监听�
 [并发之痛 Thread，Goroutine，Actor](https://jolestar.com/parallel-programming-model-thread-goroutine-actor/)
 
 
-演示demo（本地)
+## 演示demo（本地)
 
 模拟一次sender和receiver发送消息并响应的过程
 
@@ -148,7 +148,7 @@ receive hello message,from Actor[akka://default/user/sender#13585167]
 send hello response message,to Actor[akka://default/user/sender#13585167]
 receive hello response message,from Actor[akka://default/user/receiver#1005800690]
 ```
-
+## remote调用
 以下是remote模式下的调用，最核心的一点是两个actor 都必须是remote模式，也就是以下配置文件都需要加载
 
 client.conf
@@ -255,6 +255,3 @@ public class Client {
 
 
 [akka官网](https://doc.akka.io/docs/akka/current/remoting.html#types-of-remote-interaction)
-
-
-[Flink的akka的]
