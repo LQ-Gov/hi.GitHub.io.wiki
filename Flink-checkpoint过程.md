@@ -85,7 +85,9 @@ public CompletableFuture<CompletedCheckpoint> triggerCheckpoint(
 
     CheckpointTriggerRequest request =
             new CheckpointTriggerRequest(props, externalSavepointLocation, isPeriodic);
-    //这里对整个JOB的checkpoint状态做了检查，检查是否超过了最大请求数，检查当前正在处理的checkpoint是否超过设置的最大并发checkpoint数量，检查checkpoint的间隔是否达到设置的两次checkpoint的时间间隔，如果都没问题则调用startTriggeringCheckpoint
+    //这里对整个JOB的checkpoint状态做了检查，检查是否超过了最大请求数，
+    //检查当前正在处理的checkpoint是否超过设置的最大并发checkpoint数量，
+    //检查checkpoint的间隔是否达到设置的两次checkpoint的时间间隔，如果都没问题则调用startTriggeringCheckpoint
     chooseRequestToExecute(request).ifPresent(this::startTriggeringCheckpoint);
     return request.onCompletionPromise;
 }
