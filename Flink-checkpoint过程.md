@@ -95,10 +95,8 @@ public CompletableFuture<CompletedCheckpoint> triggerCheckpoint(
 
 接下来依次为
 1.`CheckpointCoordinator#startTriggeringCheckpoint`
-2.`DefaultCheckpointPlanCalculator#calculateCheckpointPlan``于检查task是否都处于运行状态 3.`CheckpointCoordinator#createPendingCheckpoint\`\`\`
-
-`createPendingCheckpoint`中注册了一个定时器`CheckpointCanceller`，用于checkpoint超时后的取消
-
+2.`DefaultCheckpointPlanCalculator#calculateCheckpointPlan`于检查task是否都处于运行状态  
+3.`CheckpointCoordinator#createPendingCheckpoint` 注册了一个定时器`CheckpointCanceller`，用于checkpoint超时后的取消  
 4.`CheckpointCoordinator#triggerCheckpointRequest`
 5.`CheckpointCoordinator#triggerTasks`
 
