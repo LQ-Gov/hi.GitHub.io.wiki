@@ -1,20 +1,20 @@
-flink 集群端的入口为 ClusterEntrypoint
+flink 集群端的入口为 `ClusterEntrypoint`
 
 ![uml图](images/ClusterEntrypoint.png)
 
 
-根据上图命名可以看出，在standalone模式下，使用的是 StandaloneSessionClusterEntrypoint和StandaloneApplicationClusterEntryPoint
+根据上图命名可以看出，在standalone模式下，使用的是 `StandaloneSessionClusterEntrypoint`和`StandaloneApplicationClusterEntryPoint`
 
-Yarn模式下使用的 YarnApplicationClusterEntryPoint 和 YarnSessionClusterEntrypoint
+Yarn模式下使用的 `YarnApplicationClusterEntryPoint` 和 YarnSessionClusterEntrypoint`
 
-其实还有一种是 YarnJobClusterEntrypoint，但现在已经被标记为@Deprecated了
+其实还有一种是 `YarnJobClusterEntrypoint`，但现在已经被标记为@Deprecated了
 
 这三种对应的分别是 flink的三种任务提交方式
-per-job:YarnSessionClusterEntrypoint
-application:YarnApplicationClusterEntryPoint
-session:YarnSessionClusterEntrypoint
+per-job:`YarnSessionClusterEntrypoint`   (每个job都是独立的JM和TM，job之间相互独立和资源隔离)
+application:`YarnApplicationClusterEntryPoint` (和per-job模式类似，知识把任务的提交过程(main方法)放在了集群中)
+session:`YarnSessionClusterEntrypoint` (拥有固定的JM和TM,多个任务间共享JM,任务间不独立，如果JM挂掉了，则所有的job都是影响，适合资源紧张的情况)
 
-本文重点是看 YarnApplicationClusterEntryPoint模式
+本文重点是看 `YarnApplicationClusterEntryPoint`模式
 
 
 ```java
