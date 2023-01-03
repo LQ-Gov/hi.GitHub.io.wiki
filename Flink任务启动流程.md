@@ -93,7 +93,7 @@ public final class YarnApplicationClusterEntryPoint extends ApplicationClusterEn
 
 3.3 WebMonitorEndpoint 客户端的所有请求都由该组件接收处理,例如监控UI上的所有信息都是通过这个服务获取到的
 
-3.4 **DispatcherRunner**: 这个是核心的一个服务，等于是将整个集群run了起来，这个地方比较绕，实际上核心的逻辑是在DispatcherLeaderProcessFactory里
+3.4 **DispatcherRunner**: 这个是核心的一个服务，等于是将整个集群run了起来，这个地方比较绕，实际上核心的逻辑是在DispatcherLeaderProcessFactory里  
 3.4.1 **DispatcherLeaderProcessFactory.create**  
 3.4.2 **DispatcherLeaderProcess#start**  
 3.4.3 **DispatcherLeaderProcess#onStart**  
