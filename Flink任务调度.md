@@ -23,13 +23,13 @@
 经过
 1.**JobMaster#startScheduling**   
 2.**SchedulerBase#startScheduling**  
-3.**DefaultScheduler#startSchedulingInternal**
-4.**PipelinedRegionSchedulingStrategy#startScheduling**在流式模式下，使用的PipelinedRegionSchedulingStrategy
+3.**DefaultScheduler#startSchedulingInternal**  
+4.**PipelinedRegionSchedulingStrategy#startScheduling**在流式模式下，使用的PipelinedRegionSchedulingStrategy  
 5.**PipelinedRegionSchedulingStrategy#maybeScheduleRegions**接下来就是以region为单位进行调度  
 6、**PipelinedRegionSchedulingStrategy#maybeScheduleRegion**  
-7.**DefaultScheduler#allocateSlotsAndDeploy**
-8.**DefaultScheduler#allocateSlots**
-9.**SlotSharingExecutionSlotAllocator#allocateSlotsFor**
+7.**DefaultScheduler#allocateSlotsAndDeploy**  
+8.**DefaultScheduler#allocateSlots**  
+9.**SlotSharingExecutionSlotAllocator#allocateSlotsFor**  
 
 ```java
 public List<SlotExecutionVertexAssignment> allocateSlotsFor(
