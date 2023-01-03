@@ -1,3 +1,23 @@
+## flink client的启动流程
+入口:`org.apache.flink.client.cli.CliFrontend:main`
+
+1.`CliFrontend`中会创建`StreamContextEnvironment`,然后用户代码中会通过getExecutionEnvironment`来加载
+这里就是如果是通过CliFrontend启动的，会创建一个StreamExecutionEnvironment,
+而如果是在本地测试的话，由于没有CliFrontend创建StreamExecutionEnvironment则getExecutionEnvironment会创建一个LocalStreamEnvironment
+
+2.addSource,map,flatMap会创建各种Transformation  
+**OneInputTransformation**:普通的source的各种map,flatMap算子
+**TwoInputTransformation**:connect的各种map,flatMap算子  
+
+然后添加到ExecutionEnvironment的transformations里
+
+3 执行execute, 生成streamGraph  
+
+
+[Flink 源码之 yarn-session 启动流程,主要是对deployInternal方法的注释比较清晰](https://www.jianshu.com/p/0c5ea35266ef)
+
+## flink集群端的启动流程
+
 flink 集群端的入口为 `ClusterEntrypoint`
 
 ![uml图](images/ClusterEntrypoint.png)
