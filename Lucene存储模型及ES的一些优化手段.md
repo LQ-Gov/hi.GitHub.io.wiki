@@ -73,7 +73,7 @@ lucene在每次reflush,flush之后，都会生成新的segement,同时也会对�
 1.关闭自动segement merge,采用在空闲时间手动merge的方式
 ,因为段合并过程会占用比较多的资源, 这里注意**手动触发的段合并，需要的可用磁盘空间，至少是当前执行段合并索引的一倍以上**
 拓展资料:
-[elasticsearch 段合并 带来的惊心动魄的生产事故 用生产集群数据的截图 带你重新认识段合并](https://blog.csdn.net/qq_18603599/article/details/81839260)
+[elasticsearch 段合并 带来的惊心动魄的生产事故 用生产集群数据的截图 带你重新认识段合并](https://blog.51cto.com/u_15812686/5738959)
 
 [ES7.9.1段合并原理详解](https://kkewwei.github.io/elasticsearch_learning/2019/10/17/ES%E6%AE%B5%E5%90%88%E5%B9%B6%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/)
 
